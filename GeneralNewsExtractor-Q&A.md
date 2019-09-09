@@ -12,3 +12,11 @@ GNE不支持翻页。因为GNE不会提供网页请求的功能，所以你需�
 
 不小于Python 3.6.0
 
+### 我用requests/Scrapy获取的HTML传入GNE，为什么不能提取正文？
+
+GNE是基于HTML来提取正文的，所以传入的HTML一定要是`经过JavaScript渲染以后`的HTML。而requests和Scrapy获取的只是JavaScript渲染之前的源代码，所以无法正确提取。
+
+另外，有一些网页，例如今日头条，它的新闻正文实际上是以JSON格式直接写在网页源代码的，当页面在浏览器上面打开的时候，JavaScript把源代码里面的正文解析为HTML。这种情况下，你在Chrome上面就看不到Ajax请求。
+
+所以建议你使用`Puppeteer/Pyppeteer/Selenium`之类的工具获取经过渲染的HTML再传入GNE。
+
