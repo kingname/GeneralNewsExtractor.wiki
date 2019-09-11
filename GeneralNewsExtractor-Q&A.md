@@ -20,3 +20,7 @@ GNE是基于HTML来提取正文的，所以传入的HTML一定要是`经过JavaS
 
 所以建议你使用`Puppeteer/Pyppeteer/Selenium`之类的工具获取经过渲染的HTML再传入GNE。
 
+### GNE 支持非新闻类网站吗（例如博客、论坛……）
+
+不支持。
+
